@@ -22,7 +22,7 @@ async function updatePost(req, res) {
   const post = await Post.findByIdAndUpdate(
     req.params.id,
     { title, content, author },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
   if (!post) return res.status(404).json({ message: 'Post nao encontrado' });
   res.json(post);
