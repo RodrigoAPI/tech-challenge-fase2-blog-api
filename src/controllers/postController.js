@@ -28,6 +28,15 @@ async function updatePost(req, res) {
   res.json(post);
 }
 
+async function searchPosts(req, res) {
+  const { q } = req.query;
+  const regex = new RegExp(q || '', 'i');
+  const posts = await Post.find({
+    $or: [{ title: regex }, { content: regex }],
+  }).sort({ createdAt: -1 });
+  res.json(posts);
+}
+
 async function deletePost(req, res) {
   const post = await Post.findByIdAndDelete(req.params.id);
   if (!post) return res.status(404).json({ message: 'Post nao encontrado' });
@@ -40,4 +49,5 @@ module.exports = {
   createPost,
   updatePost,
   deletePost,
+  searchPosts,
 };
